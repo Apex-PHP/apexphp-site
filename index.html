@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ApexPHP - Framework PHP moderno para desenvolvimento rápido de aplicações web e APIs REST">
+    <meta name="keywords" content="PHP Framework, MVC, REST API, Eloquent, Blade, ApexPHP">
+    <meta name="author" content="Victor Feitoza <vfeitoza@gmail.com>">
+
+    <title>ApexPHP - Reach the Apex of Development</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <img id="logo" src="images/logo.svg" alt="ApexPHP Logo" class="logo-icon" style="height: 50px; width: auto;">
+            </div>
+
+            <div class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#features" class="nav-link">Features</a></li>
+                    <li class="nav-item"><a href="#docs" class="nav-link">Documentação</a></li>
+                    <li class="nav-item"><a href="#examples" class="nav-link">Exemplos</a></li>
+                    <li class="nav-item"><a href="#roadmap" class="nav-link">Roadmap</a></li>
+                    <li class="nav-item"><a href="https://github.com/Apex-PHP/apexphp" class="nav-link" target="_blank"><i class="fab fa-github"></i> GitHub</a></li>
+                </ul>
+
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-background">
+            <div class="hero-gradient"></div>
+            <div class="hero-grid"></div>
+        </div>
+
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-badge" data-aos="fade-down">
+                    <i class="fas fa-rocket"></i> Framework PHP Moderno
+                </span>
+
+                <h1 class="hero-title" data-aos="fade-up" data-aos-delay="100">
+                    Alcance o ápice do desenvolvimento com
+                    <span class="gradient-text">ApexPHP</span>
+                </h1>
+
+                <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="200">
+                    Framework PHP moderno e poderoso para criar aplicações web e APIs REST com máxima performance.
+                    Desenvolvido para excelência, acessível para todos.
+                </p>
+
+                <div class="hero-buttons" data-aos="fade-up" data-aos-delay="300">
+                    <a href="#quick-start" class="btn btn-primary btn-lg">
+                        <i class="fas fa-play"></i>
+                        Começar Agora
+                    </a>
+                    <a href="docs.html" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-book"></i>
+                        Documentação
+                    </a>
+                </div>
+
+                <div class="hero-stats" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat">
+                        <i class="fas fa-download"></i>
+                        <span class="stat-number">1K+</span>
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-star"></i>
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">GitHub Stars</span>
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-code"></i>
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">PHP 8+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-code" data-aos="fade-left" data-aos-delay="500">
+                <div class="code-window">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                        </div>
+                        <span class="code-title">ProductsController.php</span>
+                    </div>
+                    <div class="code-body">
+                        <pre><code><span class="code-comment">// Gere CRUD completo automaticamente!</span>
+<span class="code-keyword">php</span> apexphp make:crud --table=products
+
+<span class="code-comment">// Controller já vem pronto:</span>
+<span class="code-keyword">class</span> <span class="code-class">ProductsController</span> <span class="code-keyword">extends</span> <span class="code-class">BaseController</span>
+{
+    <span class="code-attribute">#[PublicRoute]</span>
+    <span class="code-keyword">public function</span> <span class="code-function">getList</span>()
+    {
+        <span class="code-variable">$products</span> = <span class="code-class">Product</span>::<span class="code-function">paginate</span>(<span class="code-number">10</span>);
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">render</span>(<span class="code-string">'products.list'</span>);
+    }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Por que escolher?</span>
+                <h2 class="section-title">Recursos Poderosos</h2>
+                <p class="section-subtitle">Tudo que você precisa para desenvolver aplicações modernas</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-title">Gerador de CRUD</h3>
+                    <p class="feature-description">
+                        Gere Model, Controller, Views e API automaticamente com um único comando.
+                    </p>
+                    <div class="feature-code">
+                        <code>php apexphp make:crud --table=users</code>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="feature-title">Eloquent ORM</h3>
+                    <p class="feature-description">
+                        Use o poderoso ORM do Laravel com relacionamentos, migrations e seeders.
+                    </p>
+                    <div class="feature-code">
+                        <code>$user->posts()->create($data)</code>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Autenticação JWT</h3>
+                    <p class="feature-description">
+                        Sistema completo de autenticação com JWT, roles e permissões já implementado.
+                    </p>
+                    <div class="feature-code">
+                        <code>#[Auth(roles: ['admin'])]</code>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="feature-title">Blade Templates</h3>
+                    <p class="feature-description">
+                        Motor de templates elegante e poderoso para criar interfaces lindas.
+                    </p>
+                    <div class="feature-code">
+                        <code>@foreach($users as $user)</code>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="feature-title">API REST</h3>
+                    <p class="feature-description">
+                        Crie APIs RESTful profissionais com documentação Swagger gerada automaticamente.
+                    </p>
+                    <div class="feature-code">
+                        <code>php apexphp make:swagger</code>
+                    </div>
+                </div>
+
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h3 class="feature-title">Validação</h3>
+                    <p class="feature-description">
+                        Sistema de validação robusto com mensagens customizáveis e fácil de usar.
+                    </p>
+                    <div class="feature-code">
+                        <code>validate(['email' => 'required|email'])</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Start Section -->
+    <section class="quick-start" id="quick-start">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Comece em minutos</span>
+                <h2 class="section-title">Instalação Rápida</h2>
+                <p class="section-subtitle">Do zero ao primeiro CRUD em menos de 5 minutos</p>
+            </div>
+
+            <div class="steps">
+                <div class="step" data-aos="fade-right" data-aos-delay="100">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Clone o Repositório</h3>
+                        <div class="code-snippet">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <pre><code>git clone https://github.com/Apex-PHP/apexphp.git
+cd apexphp
+composer install</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="200">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Configure o Banco de Dados</h3>
+                        <div class="code-snippet">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <pre><code>cp .env.example .env
+# Edite .env com suas credenciais
+php apexphp db:test</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="300">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Crie seu Primeiro CRUD</h3>
+                        <div class="code-snippet">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <pre><code>php vendor/bin/phinx create CreateProductsTable
+# Edite a migration e execute
+php vendor/bin/phinx migrate
+php apexphp make:crud --table=products</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step" data-aos="fade-right" data-aos-delay="400">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Inicie o Servidor</h3>
+                        <div class="code-snippet">
+                            <button class="copy-btn" onclick="copyCode(this)">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                            <pre><code>php -S localhost:8000 -t public
+# Acesse: http://localhost:8000/products/list</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-start-cta" data-aos="fade-up" data-aos-delay="500">
+                <p class="cta-text">Pronto! Você já tem um CRUD completo funcionando 🎉</p>
+                <a href="docs.html?doc=00-INTRODUCTION" class="btn btn-primary">
+                    <i class="fas fa-graduation-cap"></i>
+                    Ver Tutorial Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section class="docs-preview" id="docs">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Aprenda</span>
+                <h2 class="section-title">Documentação Completa</h2>
+                <p class="section-subtitle">Do básico ao avançado, tudo bem explicado</p>
+            </div>
+
+            <div class="docs-grid">
+                <a href="docs.html?doc=00-INTRODUCTION" class="doc-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="doc-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 class="doc-title">Introdução</h3>
+                    <p class="doc-description">Conceitos básicos, MVC e primeiro projeto</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 30 min</span>
+                </a>
+
+                <a href="docs.html?doc=01-MODELS" class="doc-card" data-aos="fade-up" data-aos-delay="150">
+                    <div class="doc-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="doc-title">Models</h3>
+                    <p class="doc-description">Eloquent ORM e relacionamentos</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 45 min</span>
+                </a>
+
+                <a href="docs.html?doc=02-CONTROLLERS" class="doc-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="doc-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="doc-title">Controllers</h3>
+                    <p class="doc-description">Lógica da aplicação e validação</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 45 min</span>
+                </a>
+
+                <a href="docs.html?doc=03-VIEWS" class="doc-card" data-aos="fade-up" data-aos-delay="250">
+                    <div class="doc-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 class="doc-title">Views</h3>
+                    <p class="doc-description">Templates Blade e interface</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 40 min</span>
+                </a>
+
+                <a href="docs.html?doc=04-AUTHENTICATION" class="doc-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="doc-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="doc-title">Autenticação</h3>
+                    <p class="doc-description">Login, JWT e permissões</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 50 min</span>
+                </a>
+
+                <a href="docs.html?doc=08-API" class="doc-card" data-aos="fade-up" data-aos-delay="350">
+                    <div class="doc-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3 class="doc-title">API REST</h3>
+                    <p class="doc-description">Criar APIs profissionais</p>
+                    <span class="doc-time"><i class="far fa-clock"></i> 60 min</span>
+                </a>
+            </div>
+
+            <div class="docs-cta" data-aos="fade-up" data-aos-delay="400">
+                <a href="docs.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-book"></i>
+                    Ver Toda Documentação
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section class="examples" id="examples">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Showcase</span>
+                <h2 class="section-title">Veja na Prática</h2>
+                <p class="section-subtitle">Exemplos reais de código</p>
+            </div>
+
+            <div class="examples-tabs" data-aos="fade-up" data-aos-delay="100">
+                <button class="tab-btn active" data-tab="model">Model</button>
+                <button class="tab-btn" data-tab="controller">Controller</button>
+                <button class="tab-btn" data-tab="api">API</button>
+                <button class="tab-btn" data-tab="auth">Autenticação</button>
+            </div>
+
+            <div class="examples-content">
+                <div class="example-panel active" data-panel="model">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="code-title">app/Models/Post.php</span>
+                        </div>
+                        <div class="code-body">
+<pre><code><span class="code-keyword">class</span> <span class="code-class">Post</span> <span class="code-keyword">extends</span> <span class="code-class">Model</span>
+{
+    <span class="code-keyword">protected</span> <span class="code-variable">$fillable</span> = [<span class="code-string">'title'</span>, <span class="code-string">'content'</span>, <span class="code-string">'user_id'</span>];
+
+    <span class="code-comment">// Relacionamento: Post pertence a User</span>
+    <span class="code-keyword">public function</span> <span class="code-function">user</span>()
+    {
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">belongsTo</span>(<span class="code-class">User</span>::<span class="code-keyword">class</span>);
+    }
+
+    <span class="code-comment">// Relacionamento: Post tem muitos Comments</span>
+    <span class="code-keyword">public function</span> <span class="code-function">comments</span>()
+    {
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">hasMany</span>(<span class="code-class">Comment</span>::<span class="code-keyword">class</span>);
+    }
+
+    <span class="code-comment">// Relacionamento: Post tem muitas Tags</span>
+    <span class="code-keyword">public function</span> <span class="code-function">tags</span>()
+    {
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">belongsToMany</span>(<span class="code-class">Tag</span>::<span class="code-keyword">class</span>);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-panel" data-panel="controller">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="code-title">app/Controllers/PostsController.php</span>
+                        </div>
+                        <div class="code-body">
+<pre><code><span class="code-attribute">#[Auth]</span>
+<span class="code-keyword">public function</span> <span class="code-function">postCreate</span>()
+{
+    <span class="code-comment">// Coletando dados do formulário</span>
+    <span class="code-variable">$data</span> = <span class="code-variable">$this</span>-><span class="code-function">request</span>-><span class="code-function">all</span>();
+
+    <span class="code-comment">// Criar post</span>
+    <span class="code-variable">$post</span> = <span class="code-function">Post</span>::<span class="code-function">create</span>(<span class="code-variable">$data</span>);
+
+    <span class="code-comment">// Associar tags</span>
+    <span class="code-keyword">if</span> (<span class="code-function">isset</span>(<span class="code-variable">$data</span>[<span class="code-string">'tags'</span>])) {
+        <span class="code-variable">$post</span>-><span class="code-function">tags</span>()-><span class="code-function">attach</span>(<span class="code-variable">$data</span>[<span class="code-string">'tags'</span>]);
+    }
+
+    <span class="code-variable">$this</span>-><span class="code-function">session</span>()-><span class="code-function">setFlash</span>(<span class="code-string">'success'</span>, <span class="code-string">'Post criado!'</span>);
+    <span class="code-keyword">return</span> <span class="code-function">redirect</span>(<span class="code-string">'/posts/show/'</span> . <span class="code-variable">$post</span>->id);
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-panel" data-panel="api">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="code-title">app/Controllers/Api/PostsController.php</span>
+                        </div>
+                        <div class="code-body">
+<pre><code><span class="code-attribute">#[Auth]</span>
+<span class="code-keyword">public function</span> <span class="code-function">postCreate</span>()
+{
+    <span class="code-variable">$data</span> = <span class="code-variable">$this</span>-><span class="code-function">request</span>-><span class="code-function">all</span>();
+
+    <span class="code-comment">// Validação</span>
+    <span class="code-variable">$validation</span> = <span class="code-keyword">new</span> <span class="code-class">Validation</span>(<span class="code-variable">$data</span>, [
+        <span class="code-string">'required'</span> => <span class="code-string">'title'</span>,
+        <span class="code-string">'required'</span> => <span class="code-string">'content'</span>
+    ]);
+
+    <span class="code-keyword">if</span> (<span class="code-variable">$validation</span>-><span class="code-function">validate</span>()) {
+        <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">error</span>(<span class="code-string">'Dados inválidos'</span>, <span class="code-variable">$validation</span>-><span class="code-function">errors</span>(), <span class="code-number">422</span>);
+    }
+
+    <span class="code-comment">// Criar post</span>
+    <span class="code-variable">$post</span> = <span class="code-function">Posts</span>::<span class="code-function">create</span>(<span class="code-variable">$data</span>);
+
+    <span class="code-keyword">return</span> <span class="code-variable">$this</span>-><span class="code-function">success</span>(<span class="code-string">$post</span>, <span class="code-string">'Registro criado com sucesso!'</span>, <span class="code-number">201</span>);
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="example-panel" data-panel="auth">
+                    <div class="code-window">
+                        <div class="code-header">
+                            <span class="code-title">Protegendo Rotas com Attributes</span>
+                        </div>
+                        <div class="code-body">
+<pre><code><span class="code-comment">// Rota pública (sem autenticação)</span>
+<span class="code-attribute">#[PublicRoute]</span>
+<span class="code-keyword">public function</span> <span class="code-function">getList</span>() { }
+
+<span class="code-comment">// Requer autenticação</span>
+<span class="code-attribute">#[Auth]</span>
+<span class="code-keyword">public function</span> <span class="code-function">postCreate</span>() { }
+
+<span class="code-comment">// Apenas admins</span>
+<span class="code-attribute">#[Auth(roles: ['admin'])]</span>
+<span class="code-keyword">public function</span> <span class="code-function">deleteDelete</span>(<span class="code-keyword">int</span> <span class="code-variable">$id</span>) { }
+
+<span class="code-comment">// Admins ou editores</span>
+<span class="code-attribute">#[Auth(roles: ['admin', 'editor'])]</span>
+<span class="code-keyword">public function</span> <span class="code-function">putUpdate</span>(<span class="code-keyword">int</span> <span class="code-variable">$id</span>) { }
+
+<span class="code-comment">// Apenas visitantes (não autenticados)</span>
+<span class="code-attribute">#[Guest(redirectTo: '/dashboard')]</span>
+<span class="code-keyword">public function</span> <span class="code-function">getLogin</span>() { }</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-badge">Futuro</span>
+                <h2 class="section-title">Roadmap</h2>
+                <p class="section-subtitle">O que está por vir</p>
+            </div>
+
+            <div class="roadmap-timeline">
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="roadmap-badge roadmap-current">Em Andamento</div>
+                    <h3 class="roadmap-title">Para os próximos meses teremos</h3>
+                    <ul class="roadmap-features">
+                        <li><i class="fas fa-check-circle"></i> Cache System (File, Redis, Memcached)</li>
+                        <li><i class="fas fa-check-circle"></i> Rate Limiting para APIs</li>
+                        <li><i class="fas fa-check-circle"></i> Two-Factor Authentication (2FA)</li>
+                        <li><i class="fas fa-check-circle"></i> Advanced Logging</li>
+                        <li><i class="fas fa-check-circle"></i> Performance Monitoring (APM)</li>
+                    </ul>
+                </div>
+
+                <!-- <div class="roadmap-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="roadmap-badge roadmap-planned">Planejado</div>
+                    <h3 class="roadmap-title">Médio Prazo (3-6 meses)</h3>
+                    <ul class="roadmap-features">
+                        <li><i class="fas fa-circle"></i> Queue System / Background Jobs</li>
+                        <li><i class="fas fa-circle"></i> Event System</li>
+                        <li><i class="fas fa-circle"></i> WebSocket Support (Real-time)</li>
+                        <li><i class="fas fa-circle"></i> Swoole Integration (10-100x mais rápido)</li>
+                        <li><i class="fas fa-circle"></i> Service Layer Pattern</li>
+                    </ul>
+                </div>
+
+                <div class="roadmap-item" data-aos="fade-up" data-aos-delay="300">
+                    <div class="roadmap-badge roadmap-future">Longo Prazo</div>
+                    <h3 class="roadmap-title">Longo Prazo (6-12 meses)</h3>
+                    <ul class="roadmap-features">
+                        <li><i class="fas fa-circle"></i> GraphQL Support</li>
+                        <li><i class="fas fa-circle"></i> Inertia.js Integration (Vue/React SPAs)</li>
+                        <li><i class="fas fa-circle"></i> Docker & CI/CD Templates</li>
+                        <li><i class="fas fa-circle"></i> Testing Framework Completo</li>
+                        <li><i class="fas fa-circle"></i> Microservices Support</li>
+                    </ul>
+                </div> -->
+            </div>
+
+            <div class="roadmap-cta" data-aos="fade-up" data-aos-delay="400">
+                <a href="docs.html?doc=ROADMAP" class="btn btn-outline btn-lg">
+                    <i class="fas fa-map"></i>
+                    Veja o Roadmap Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content" data-aos="zoom-in">
+                <h2 class="cta-title">Pronto para começar?</h2>
+                <p class="cta-subtitle">Junte-se a centenas de desenvolvedores que já usam ApexPHP</p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/seu-usuario/apexphp" class="btn btn-primary btn-lg">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+                    <a href="docs.html" class="btn btn-white btn-lg">
+                        <i class="fas fa-book"></i>
+                        Documentação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="ApexPHP Logo" style="height: 40px; width: auto;">
+                    </div>
+                    <p class="footer-description">
+                        Framework PHP moderno para desenvolvedores que valorizam simplicidade e produtividade.
+                    </p>
+                    <div class="footer-social">
+                        <a href="https://github.com/Apex-PHP/apexphp" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Documentação</h3>
+                    <ul class="footer-links">
+                        <li><a href="docs.html?doc=00-INTRODUCTION">Introdução</a></li>
+                        <li><a href="docs.html?doc=01-MODELS">Models</a></li>
+                        <li><a href="docs.html?doc=02-CONTROLLERS">Controllers</a></li>
+                        <li><a href="docs.html?doc=04-AUTHENTICATION">Autenticação</a></li>
+                        <li><a href="docs.html?doc=08-API">API REST</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Recursos</h3>
+                    <ul class="footer-links">
+                        <li><a href="docs.html?doc=07-CONSOLE">CLI Tools</a></li>
+                        <li><a href="docs.html?doc=ROADMAP">Roadmap</a></li>
+                        <li><a href="https://github.com/Apex-PHP/apexphp/issues">Issues</a></li>
+                        <li><a href="https://github.com/Apex-PHP/apexphp/discussions">Discussões</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-title">Comunidade</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/Apex-PHP/apexphp">GitHub</a></li>
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Stack Overflow</a></li>
+                        <li><a href="#">Twitter</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2025 ApexPHP. Feito com <span class="heart">❤️</span> para a comunidade PHP.
+                </p>
+                <p class="footer-version">
+                    &nbsp;
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

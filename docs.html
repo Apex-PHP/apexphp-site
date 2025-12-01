@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentação - ApexPHP Framework</title>
+    <meta name="description" content="Documentação completa do ApexPHP Framework">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Highlight.js for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --primary-dark: #FF6B00;
+            --secondary: #FFD700;
+            --accent: #FFA500;
+            --gradient-primary: linear-gradient(135deg, #FF6B00 0%, #FF8C00 50%, #FFD700 100%);
+
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --bg-dark: #0f1419;
+            --text-primary: #1a202c;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Monaco', 'Courier New', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .doc-list {
+            list-style: none;
+        }
+
+        .doc-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        .doc-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-size: 0.875rem;
+        }
+
+        .doc-link:hover {
+            background: var(--bg-secondary);
+            color: var(--primary);
+        }
+
+        .doc-link.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .doc-link i {
+            width: 16px;
+            font-size: 0.875rem;
+        }
+
+        /* Content Area */
+        .content {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-height: 600px;
+        }
+
+        .loading {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            color: var(--text-muted);
+        }
+
+        .loading i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Markdown Styles */
+        .markdown-body {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .markdown-body h1,
+        .markdown-body h2,
+        .markdown-body h3,
+        .markdown-body h4,
+        .markdown-body h5,
+        .markdown-body h6 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-body h1 {
+            font-size: 2.5rem;
+            margin-top: 0;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #FF8C00;
+        }
+
+        .markdown-body h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            padding-bottom: 0.3rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .markdown-body h3 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+
+        .markdown-body h4 {
+            font-size: 1.25rem;
+        }
+
+        .markdown-body p {
+            margin-bottom: 1rem;
+        }
+
+        .markdown-body ul,
+        .markdown-body ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+
+        .markdown-body li {
+            margin-bottom: 0.5rem;
+        }
+
+        .markdown-body code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.875em;
+            color: #e53e3e;
+        }
+
+        .markdown-body pre {
+            background: #1e293b;
+            padding: 1.5rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .markdown-body pre code {
+            background: none;
+            padding: 0;
+            color: #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        .markdown-body blockquote {
+            border-left: 4px solid var(--primary);
+            background: #fff7ed;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .markdown-body blockquote p {
+            margin-bottom: 0;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        .markdown-body table th,
+        .markdown-body table td {
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .markdown-body table th {
+            background: var(--gradient-primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        .markdown-body table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .markdown-body a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .markdown-body a:hover {
+            text-decoration: underline;
+        }
+
+        .markdown-body img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .markdown-body hr {
+            border: none;
+            border-top: 2px solid #e2e8f0;
+            margin: 2rem 0;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .content {
+                padding: 1.5rem;
+            }
+
+            .markdown-body h1 {
+                font-size: 2rem;
+            }
+
+            .markdown-body h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="index.html" class="logo">
+                <img src="images/logo.svg" alt="ApexPHP Logo">
+            </a>
+            <a href="index.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Voltar ao Site
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>📚 Documentação</h3>
+            <ul class="doc-list" id="docList">
+                <li><a href="#" class="doc-link active" data-file="/docs/README.md"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/QUICKSTART.md"><i class="fas fa-rocket"></i> Quick Start</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/INSTALL.md"><i class="fas fa-download"></i> Instalação</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/API-GUIDE.md"><i class="fas fa-plug"></i> Guia de API</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/CRUD-GENERATOR.md"><i class="fas fa-magic"></i> Gerador CRUD</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/ROUTES.md"><i class="fas fa-route"></i> Rotas</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/VALIDATION.md"><i class="fas fa-check-circle"></i> Validação</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/ATTRIBUTES-GUIDE.md"><i class="fas fa-tag"></i> Attributes</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/SWAGGER-GUIDE.md"><i class="fas fa-book"></i> Swagger</a></li>
+            </ul>
+
+            <h3 style="margin-top: 2rem;">📖 Guias Detalhados</h3>
+            <ul class="doc-list">
+                <li><a href="#" class="doc-link" data-file="/docs/guia/00-INTRODUCTION.md"><i class="fas fa-info-circle"></i> Introdução</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/01-MODELS.md"><i class="fas fa-database"></i> Models</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/02-CONTROLLERS.md"><i class="fas fa-cogs"></i> Controllers</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/03-VIEWS.md"><i class="fas fa-eye"></i> Views</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/04-AUTHENTICATION.md"><i class="fas fa-lock"></i> Autenticação</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/05-MIGRATIONS.md"><i class="fas fa-exchange-alt"></i> Migrations</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/06-PAGINATION.md"><i class="fas fa-list"></i> Paginação</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/07-CONSOLE.md"><i class="fas fa-terminal"></i> Console</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/08-API.md"><i class="fas fa-code"></i> API REST</a></li>
+                <li><a href="#" class="doc-link" data-file="/docs/guia/ROADMAP.md"><i class="fas fa-map"></i> Roadmap</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content -->
+        <main class="content">
+            <div class="loading" id="loading">
+                <i class="fas fa-circle-notch"></i>
+                <p>Carregando documentação...</p>
+            </div>
+            <div class="markdown-body" id="markdownContent" style="display: none;"></div>
+        </main>
+    </div>
+
+    <!-- Marked.js - Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Highlight.js - Code syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <script>
+        // Configure marked
+        marked.setOptions({
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return hljs.highlightAuto(code).value;
+            },
+            breaks: true,
+            gfm: true
+        });
+
+        const content = document.getElementById('markdownContent');
+        const loading = document.getElementById('loading');
+        const docLinks = document.querySelectorAll('.doc-link');
+
+        // Load markdown file
+        async function loadMarkdown(filePath) {
+            loading.style.display = 'flex';
+            content.style.display = 'none';
+
+            try {
+                const response = await fetch(filePath);
+                if (!response.ok) throw new Error('Arquivo não encontrado');
+
+                const markdown = await response.text();
+                const html = marked.parse(markdown);
+
+                content.innerHTML = html;
+
+                // Highlight code blocks
+                content.querySelectorAll('pre code').forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch (error) {
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem; color: #e53e3e;"></i>
+                        <h2>Erro ao carregar documentação</h2>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+            } finally {
+                loading.style.display = 'none';
+                content.style.display = 'block';
+            }
+        }
+
+        // Handle navigation
+        docLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Update active state
+                docLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+
+                // Load file
+                const file = link.getAttribute('data-file');
+                loadMarkdown(file);
+
+                // Update URL without reload
+                const fileName = file.split('/').pop().replace('.md', '');
+                history.pushState({ file }, '', `?doc=${fileName}`);
+            });
+        });
+
+        // Handle browser back/forward
+        window.addEventListener('popstate', (e) => {
+            if (e.state && e.state.file) {
+                loadMarkdown(e.state.file);
+            }
+        });
+
+        // Load initial document
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialDoc = urlParams.get('doc');
+
+        if (initialDoc) {
+            const link = document.querySelector(`[data-file*="${initialDoc}.md"]`);
+            if (link) {
+                link.click();
+            } else {
+                loadMarkdown('/docs/README.md');
+            }
+        } else {
+            loadMarkdown('/docs/README.md');
+        }
+    </script>
+</body>
+</html>
